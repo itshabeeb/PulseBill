@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PulseBill | Telecom billing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark">P</span><span>PulseBill</span></div>
+        <p class="eyebrow">Workspace</p>
+        <nav>
+          <a class="nav-link active" href="#overview"><span>◈</span> Overview</a>
+          <a class="nav-link" href="#invoices"><span>▤</span> Invoices</a>
+          <a class="nav-link" href="#customers"><span>◎</span> Customers</a>
+          <a class="nav-link" href="#usage"><span>↗</span> Usage analytics</a>
+          <a class="nav-link" href="/customer"><span>◉</span> Customer panel</a>
+          <a class="nav-link" href="/admin"><span>⚙</span> Admin</a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="help-card"><strong>Need a hand?</strong><span>Check your MongoDB connection and seed data.</span></div>
+          <div class="user"><span class="avatar">AM</span><span><strong>Admin account</strong><small>Billing workspace</small></span></div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div><p class="eyebrow">Tuesday, November 3, 2026</p><h1>Good morning, Alex <span>✦</span></h1></div>
+          <button class="outline-button" id="refresh-button">↻ <span>Refresh data</span></button>
+        </header>
+
+        <section id="overview" class="stats-grid">
+          <article class="stat-card accent"><span class="stat-label">Total revenue</span><strong id="revenue">₹—</strong><span class="trend">↗ This cycle</span></article>
+          <article class="stat-card"><span class="stat-label">Active customers</span><strong id="customers-count">—</strong><span class="muted">Across all plans</span></article>
+          <article class="stat-card"><span class="stat-label">Invoices issued</span><strong id="invoices-count">—</strong><span class="muted">Last 30 days</span></article>
+          <article class="stat-card"><span class="stat-label">Awaiting payment</span><strong id="unpaid-count">—</strong><span class="warning">Needs attention</span></article>
+        </section>
+
+        <div id="error" class="error-banner" hidden></div>
+
+        <section class="section-grid">
+          <article class="panel chart-panel" id="usage">
+            <div class="panel-heading"><div><p class="eyebrow">Usage mix</p><h2>Service activity</h2></div><span class="period">Live data</span></div>
+            <div id="usage-chart" class="usage-chart"><div class="empty">Loading usage…</div></div>
+            <div id="usage-legend" class="legend"></div>
+          </article>
+          <article class="panel quick-panel">
+            <div class="panel-heading"><div><p class="eyebrow">At a glance</p><h2>Billing health</h2></div></div>
+            <div class="health-score"><span>82</span><small>/ 100</small></div>
+            <div class="progress"><span></span></div>
+            <p class="muted">Your billing operations are looking healthy this cycle.</p>
+            <button class="primary-button" onclick="document.querySelector('#invoices').scrollIntoView({behavior: 'smooth'})">Review invoices <span>→</span></button>
+          </article>
+        </section>
+
+        <section class="panel table-panel" id="invoices">
+          <div class="panel-heading"><div><p class="eyebrow">Recent activity</p><h2>Latest invoices</h2></div><button class="text-button">View all →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Plan</th><th>Amount</th><th>Status</th></tr></thead><tbody id="invoice-rows"><tr><td colspan="5" class="empty">Loading invoices…</td></tr></tbody></table></div>
+        </section>
+
+        <section class="panel table-panel" id="customers">
+          <div class="panel-heading"><div><p class="eyebrow">Your network</p><h2>Customers</h2></div></div>
+          <div class="customer-grid" id="customer-cards"><div class="empty">Loading customers…</div></div>
+        </section>
+      </main>
+    </div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

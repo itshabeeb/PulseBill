@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PulseBill | Customer panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="customer-page">
+      <header class="admin-header"><a class="brand dark-brand" href="/"><span class="brand-mark">P</span><span>PulseBill</span></a><a href="/admin" class="outline-button">Admin login →</a></header>
+      <section class="customer-hero"><p class="eyebrow">Customer panel · Demo</p><h1>See your bill clearly.</h1><p class="muted">Enter your registered phone number to view your current billing-cycle estimate and invoices. This demo uses simulated payments.</p><form id="customer-search"><input id="lookup-phone" placeholder="+919876543210" required><button class="primary-button">View my bill <span>→</span></button></form><div id="customer-error" class="error-banner" hidden></div></section>
+      <section id="customer-result" hidden>
+        <div class="customer-welcome"><div><p class="eyebrow">Account overview</p><h2 id="customer-name"></h2><p id="customer-phone" class="muted"></p></div><span id="customer-plan" class="period"></span></div>
+        <p id="billing-period" class="muted billing-period"></p><div class="customer-stats"><article class="stat-card accent"><span class="stat-label">Current estimated total</span><strong id="estimate-total"></strong><span id="discount-note" class="trend"></span></article><article class="stat-card"><span class="stat-label">Plan price</span><strong id="estimate-plan"></strong><span class="muted">Monthly</span></article><article class="stat-card"><span class="stat-label">Usage charges</span><strong id="estimate-usage"></strong><span class="muted">Voice, SMS, data</span></article></div>
+        <div class="section-grid"><article class="panel"><div class="panel-heading"><div><p class="eyebrow">This cycle</p><h2>Usage summary</h2></div></div><div class="usage-summary"><div><strong id="voice-usage">—</strong><span>Voice minutes</span></div><div><strong id="sms-usage">—</strong><span>SMS messages</span></div><div><strong id="data-usage">—</strong><span>Data MB</span></div></div></article><article class="panel"><div class="panel-heading"><div><p class="eyebrow">Bill breakdown</p><h2>What you pay</h2></div></div><div id="bill-breakdown"></div></article></div>
+        <section class="panel table-panel"><div class="panel-heading"><div><p class="eyebrow">Payment simulation</p><h2>Invoices & connection</h2><p class="muted">Invoice amounts are locked to the prices active when each invoice was issued.</p></div><span id="connection-status" class="period"></span></div><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Due date</th><th>Disconnect date</th><th>Issued amount</th><th>Status</th><th></th></tr></thead><tbody id="customer-invoices"></tbody></table></div></section>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='customer.js') }}"></script>
+  </body>
+</html>

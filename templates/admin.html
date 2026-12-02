@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PulseBill | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="admin-page">
+      <header class="admin-header"><a class="brand dark-brand" href="/"><span class="brand-mark">P</span><span>PulseBill</span></a><a href="/customer" class="outline-button">Customer panel →</a></header>
+      <section id="login-view" class="auth-card">
+        <p class="eyebrow">Admin workspace</p><h1>Manage your billing</h1><p class="muted">Update plans, tariffs, discounts, and customers from one place.</p>
+        <form id="login-form"><label>Admin password<input id="admin-password" type="password" required autocomplete="current-password"></label><button class="primary-button">Sign in <span>→</span></button><div id="login-error" class="error-banner" hidden></div></form>
+      </section>
+      <section id="admin-view" hidden>
+        <div class="admin-title"><div><p class="eyebrow">Admin workspace</p><h1>Billing controls</h1></div><button id="logout-button" class="outline-button">Sign out</button></div>
+        <div id="admin-message" class="success-banner" hidden></div><div id="admin-error" class="error-banner" hidden></div>
+        <form id="config-form">
+          <section class="panel admin-panel"><div class="panel-heading"><div><p class="eyebrow">Catalog</p><h2>Plans</h2></div><button type="button" class="text-button" id="add-plan">+ Add plan</button></div><div id="plans-list"></div></section>
+          <p class="muted tariff-help">Each plan has its own tariffs. Customers are charged using the tariffs of their active plan.</p>
+          <section class="panel admin-panel"><div class="panel-heading"><div><p class="eyebrow">Promotions</p><h2>Global discount</h2></div></div><div class="form-grid"><label>Discount name<input id="discount-name" type="text"></label><label>Percentage<input id="discount-percentage" type="number" min="0" max="100" step="0.01"></label></div></section>
+          <button class="primary-button save-button">Save billing settings <span>→</span></button>
+        </form>
+        <section class="panel admin-panel"><div class="panel-heading"><div><p class="eyebrow">Accounts</p><h2>Customers</h2></div></div><form id="customer-form" class="customer-add"><input id="customer-name" placeholder="Full name" required><input id="customer-phone" placeholder="+91 phone number" required><select id="customer-plan" required></select><button class="primary-button">Add customer <span>+</span></button></form><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Plan</th><th></th></tr></thead><tbody id="admin-customers"></tbody></table></div></section>
+        <section class="panel admin-panel"><div class="panel-heading"><div><p class="eyebrow">Collections</p><h2>Issue invoice</h2></div></div><form id="invoice-form" class="form-grid three"><label>Customer<select id="invoice-customer" required></select></label><label>Due date<input id="invoice-due" type="date" required></label><label>Disconnection date<input id="invoice-disconnect" type="date" required></label><button class="primary-button">Issue invoice <span>→</span></button></form></section>
+        <section class="panel admin-panel"><div class="panel-heading"><div><p class="eyebrow">Performance</p><h2>Revenue & demand</h2></div></div><div class="stats-grid analytics-stats"><article class="stat-card accent"><span class="stat-label">Paid revenue</span><strong id="analytics-revenue">₹—</strong></article><article class="stat-card"><span class="stat-label">Unpaid invoice exposure</span><strong id="analytics-loss">₹—</strong><small class="muted">Not accounting loss</small></article><article class="stat-card"><span class="stat-label">Trending plan</span><strong id="analytics-plan">—</strong></article><article class="stat-card"><span class="stat-label">Top customer overall</span><strong id="analytics-overall">—</strong></article></div><div id="plan-trend" class="plan-trend"></div><div id="demand-cards" class="demand-grid"></div></section>
+      </section>
+    </main>
+    <script src="{{ url_for('static', filename='admin.js') }}"></script>
+  </body>
+</html>
